@@ -1,0 +1,139 @@
+:root {
+  /* Dark (default) */
+  --bg: #0f172a;
+  --panel: #111827;
+  --text: #e5e7eb;
+  --muted: #9ca3af;
+  --brand: #22c55e;
+  --danger: #ef4444;
+  --warn: #f59e0b;
+  --link: #60a5fa;
+  --border: #334155;
+  --navbar-bg: rgba(15, 23, 42, .7);
+  --input-bg: #0b1220;
+}
+
+/* Light palette for corporate mode */
+.mode-corporate {
+  --bg: #f7fafc;            /* slate-50-ish */
+  --panel: #ffffff;         /* white cards */
+  --text: #1f2937;          /* slate-800 */
+  --muted: #6b7280;         /* gray-500 */
+  --brand: #2563eb;         /* blue-600 */
+  --danger: #dc2626;        /* red-600 */
+  --warn: #d97706;          /* amber-600 */
+  --link: #2563eb;          /* blue-600 */
+  --border: #e5e7eb;        /* gray-200 */
+  --navbar-bg: rgba(255, 255, 255, .75);
+  --input-bg: #ffffff;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, Noto Sans, "Apple Color Emoji", "Segoe UI Emoji";
+  background: var(--bg);
+  color: var(--text);
+}
+
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.container { max-width: 1000px; margin: 0 auto; padding: 1rem; }
+.panel { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 1rem; }
+.panel.elevated { box-shadow: 0 6px 16px rgba(0,0,0,.25); }
+.panel.elevated:hover { box-shadow: 0 8px 20px rgba(0,0,0,.3); }
+.row { display: flex; gap: .75rem; align-items: center; }
+.col { display: grid; gap: .75rem; }
+.grid { display: grid; gap: 1rem; }
+.grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+input, select, textarea, button {
+  background: var(--input-bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: .6rem .75rem;
+}
+textarea { min-height: 120px; }
+button { cursor: pointer; }
+button.primary { background: var(--brand); color: #04120a; border: none; font-weight: 600; }
+button.ghost { background: transparent; border-color: var(--border); }
+button.danger { background: var(--danger); color: #04120a; border: none; font-weight: 600; }
+button:disabled { opacity: .6; cursor: not-allowed; }
+
+.badge { display: inline-flex; align-items: center; padding: .15rem .5rem; border-radius: 999px; font-size: 12px; font-weight: 600; border: 1px solid var(--border); }
+.badge.low { background: #064e3b; color: #bbf7d0; }
+.badge.medium { background: #1f2937; color: #e5e7eb; }
+.badge.high { background: #7c2d12; color: #fed7aa; }
+.badge.urgent { background: #7f1d1d; color: #fecaca; }
+
+.badge.status-open { background: #1e293b; color: #93c5fd; }
+.badge.status-assigned { background: #0f766e; color: #a7f3d0; }
+.badge.status-inprogress { background: #4c1d95; color: #ddd6fe; }
+.badge.status-resolved { background: #14532d; color: #a7f3d0; }
+.badge.status-closed { background: #1f2937; color: #9ca3af; }
+
+/* Emphasis for the customer search button */
+.search-button { display:inline-flex; align-items:center; gap:.4rem; box-shadow: 0 2px 8px rgba(34,197,94,.4); }
+.search-button:hover { box-shadow: 0 3px 10px rgba(34,197,94,.55); }
+
+.table { width: 100%; border-collapse: collapse; }
+.table th, .table td { border-bottom: 1px solid var(--border); padding: .6rem; text-align: left; }
+.table th { color: var(--muted); font-weight: 500; }
+.muted { color: var(--muted); }
+.spacer { height: 1rem; }
+
+header.navbar {
+  position: sticky; top: 0; z-index: 10;
+  backdrop-filter: blur(6px);
+  background: var(--navbar-bg);
+  border-bottom: 1px solid var(--border);
+}
+.navbar-inner { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding: .75rem 1rem; }
+.brand { font-weight: 800; letter-spacing: .3px; }
+.nav-links { display:flex; gap:.75rem; }
+.nav-links a { padding: .35rem .6rem; border-radius: 6px; }
+.nav-links a.active, .nav-links a:hover { background: var(--panel); text-decoration: none; }
+
+footer { color: var(--muted); font-size: 12px; text-align: center; padding: 2rem 0; }
+
+/* Responsive tweaks */
+@media (max-width: 640px) {
+  /* Stack two-column grids on small screens */
+  .grid-2 { grid-template-columns: 1fr; }
+}
+
+/* Simple modal/popover */
+.modal-backdrop {
+  position: fixed; inset: 0; background: rgba(0,0,0,.45);
+  backdrop-filter: saturate(120%) blur(4px);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 50;
+  opacity: 0; transition: opacity .22s ease-out;
+}
+.modal-backdrop.show { opacity: 1; }
+
+.modal {
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  width: min(920px, 95vw);
+  max-height: 90vh;
+  overflow: auto;
+  box-shadow: 0 16px 50px rgba(0,0,0,.45);
+  transform: translateY(10px) scale(.985);
+  opacity: 0;
+  transition: transform .26s cubic-bezier(0.22, 1, 0.36, 1), opacity .26s ease-out;
+}
+.modal.show {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+}
+.modal-header { display:flex; align-items:center; justify-content:space-between; gap:.5rem; padding:.9rem 1rem; border-bottom:1px solid var(--border); position: sticky; top: 0; background: var(--panel); z-index: 1; }
+.modal-body { padding: 1rem; }
+
+/* Make form breathe inside modal */
+.modal .panel { box-shadow: none; }
